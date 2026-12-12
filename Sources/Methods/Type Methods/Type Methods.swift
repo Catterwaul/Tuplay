@@ -1,5 +1,6 @@
 /// Repeat a value to match the shape of a tuple.
 /// - Parameters:
+///   - value: The value to repeat.
 ///   - tupleType: The type that defines how many `values` will be returned.
 @inlinable public func `repeat`<each Element, Value>(
   _ value: Value,
