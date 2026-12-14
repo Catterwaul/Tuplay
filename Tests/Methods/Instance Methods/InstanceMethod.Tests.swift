@@ -62,6 +62,28 @@ enum InstanceMethod_Tests {
     }
   }
 
+  @Test static func _firstNonThrowing() {
+    struct 🙀: Error & Equatable { let number: Int }
+
+    func throwOdd(_ number: Int) throws(🙀) -> Int {
+      guard number.isMultiple(of: 2) else { throw 🙀(number: number) }
+      return number
+    }
+
+    #expect(throws: Never.self) { try firstNonThrowing((2, 1), throwOdd) }
+    #expect((try? firstNonThrowing((2, 1), throwOdd)) == 2)
+    #expect((try? firstNonThrowing((1, 4), throwOdd)) == 4)
+    #expect(throws: 🙀(number: 3)) { try firstNonThrowing((1, 3), throwOdd) }
+
+    #expect((try? firstNonThrowing((1, 3, 4), throwOdd)) == 4)
+    #expect((try? firstNonThrowing((2, 3, 5), throwOdd)) == 2)
+    #expect(throws: 🙀(number: 5)) { try firstNonThrowing((1, 3, 5), throwOdd) }
+
+    #expect((try? firstNonThrowing((1, 3, 5, 6), throwOdd)) == 6)
+    #expect((try? firstNonThrowing((1, 4, 5, 7), throwOdd)) == 4)
+    #expect(throws: 🙀(number: 7)) { try firstNonThrowing((1, 3, 5, 7), throwOdd) }
+  }
+
   @Test static func _forEach() throws {
     var value = 0
     func add(_ summand: Int) { value += summand }

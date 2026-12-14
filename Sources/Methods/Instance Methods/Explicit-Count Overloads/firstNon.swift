@@ -69,3 +69,59 @@
   if let result = try firstNonNil(prefix(elements) as Vectuple3, transform) { return result }
   return try transform(elements.3)
 }
+
+// MARK: - firstNonThrowing
+
+// MARK: - 2-tuple
+
+/// The first result, which does not throw an error,
+/// obtained from applying the given transformation to the elements of a 2-tuple.
+///
+/// - Parameters:
+///   - elements: A homogeneous tuple.
+///   - transform: A closure that takes an element of the tuple as
+///     its argument and returns a transformed value.
+/// - Throws: The error from the last element's transformation, if all transformations throw errors.
+@inlinable public func firstNonThrowing<Element, Result, Error>(
+  _ elements: Vectuple2<Element>,
+  _ transform: (Element) throws(Error) -> Result
+) throws(Error) -> Result {
+  do { return try transform(elements.0) }
+  catch { return try transform(elements.1) }
+}
+
+// MARK: - 3-tuple
+
+/// The first result, which does not throw an error,
+/// obtained from applying the given transformation to the elements of a 3-tuple.
+///
+/// - Parameters:
+///   - elements: A homogeneous tuple.
+///   - transform: A closure that takes an element of the tuple as
+///     its argument and returns a transformed value.
+/// - Throws: The error from the last element's transformation, if all transformations throw errors.
+@inlinable public func firstNonThrowing<Element, Result, Error>(
+  _ elements: Vectuple3<Element>,
+  _ transform: (Element) throws(Error) -> Result
+) throws(Error) -> Result {
+  do { return try firstNonThrowing(prefix(elements), transform) }
+  catch { return try transform(elements.2) }
+}
+
+// MARK: - 4-tuple
+
+/// The first result, which does not throw an error,
+/// obtained from applying the given transformation to the elements of a 4-tuple.
+///
+/// - Parameters:
+///   - elements: A homogeneous tuple.
+///   - transform: A closure that takes an element of the tuple as
+///     its argument and returns a transformed value.
+/// - Throws: The error from the last element's transformation, if all transformations throw errors.
+@inlinable public func firstNonThrowing<Element, Result, Error>(
+  _ elements: Vectuple4<Element>,
+  _ transform: (Element) throws(Error) -> Result
+) throws(Error) -> Result {
+  do { return try firstNonThrowing(prefix(elements) as Vectuple3, transform) }
+  catch { return try transform(elements.3) }
+}

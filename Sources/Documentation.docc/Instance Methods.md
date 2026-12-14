@@ -76,6 +76,11 @@ That's how the package authors think about the functions cataloged below.
 - ``firstNonNil(_:_:)-2sl4v``
 - ``firstNonNil(_:_:)-2f5si``
 
+### firstNonThrowing
+- ``firstNonThrowing(_:_:)-5g8w9``
+- ``firstNonThrowing(_:_:)-3la57``
+- ``firstNonThrowing(_:_:)-4lsqd``
+
 ### forEach
 - ``forEach(_:)``
 - ``forEach(_:_:)``
