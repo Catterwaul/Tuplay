@@ -60,6 +60,14 @@ That's how the package authors think about the functions cataloged below.
 - ``reversed(_:)-3qjbt``
 - ``reversed(_:)-5iq4g``
 
+### sorted
+- ``sorted(_:_:)``
+- ``sorted(_:_:_:)``
+- ``sorted(_:_:_:_:)``
+- ``sorted(_:)-9erlv``
+- ``sorted(_:)-9cya5``
+- ``sorted(_:)-8rwe6``
+
 ### suffix
 - ``suffix(_:)-9ju08``
 - ``suffix(_:)-9ngfq``

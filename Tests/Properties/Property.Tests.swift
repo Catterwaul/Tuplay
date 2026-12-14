@@ -76,6 +76,27 @@ enum Property_Tests {
     #expect(reversed((1, 2, 3, 4)) == (4, 3, 2, 1))
   }
 
+  @Test static func _sorted() {
+    #expect(sorted(2, 1) == (1, 2))
+    #expect(sorted(1, 2) == (1, 2))
+    #expect(sorted((2, 1)) == (1, 2))
+    #expect(sorted(("b", "a")) == ("a", "b"))
+
+    #expect(sorted(3, 1, 2) == (1, 2, 3))
+    #expect(sorted(1, 2, 3) == (1, 2, 3))
+    #expect(sorted(3, 2, 1) == (1, 2, 3))
+    #expect(sorted((2, 3, 1)) == (1, 2, 3))
+    #expect(sorted((2, 2, 1)) == (1, 2, 2))
+
+    #expect(sorted(4, 1, 3, 2) == (1, 2, 3, 4))
+    #expect(sorted(1, 2, 4, 3) == (1, 2, 3, 4))
+    #expect(sorted(1, 2, 3, 4) == (1, 2, 3, 4))
+    #expect(sorted(4, 3, 2, 1) == (1, 2, 3, 4))
+    #expect(sorted((3, 1, 4, 2)) == (1, 2, 3, 4))
+    #expect(sorted((2, 4, 1, 4)) == (1, 2, 4, 4))
+    #expect(sorted(("d", "a", "c", "b")) == ("a", "b", "c", "d"))
+  }
+
   @Test static func _suffix() {
     let tuple2 = (2, 3)
     let tuple3 = (1, 2, 3)
