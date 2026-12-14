@@ -21,7 +21,6 @@
 ///
 /// Tuples can't be considered `Equatable`,
 /// so just using a version of `==` that compares parameters packs of `Equatables` is not adequate.
-@_documentation(visibility: private) // DocC can't cope with this signature.
 @inlinable public func == <each Element0: Equatable, each Element1: Equatable>(
   _ element0: (repeat (each Element0, each Element1)),
   _ element1: (repeat (each Element0, each Element1))
@@ -36,7 +35,6 @@
 ///
 /// Tuples can't be considered `Equatable`,
 /// so just using a version of `==` that compares parameters packs of `Equatables` is not adequate.
-@_documentation(visibility: private) // DocC can't cope with this signature.
 @inlinable public func != <each Element0: Equatable, each Element1: Equatable>(
   _ element0: (repeat (each Element0, each Element1)),
   _ element1: (repeat (each Element0, each Element1))

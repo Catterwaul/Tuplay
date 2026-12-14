@@ -1,8 +1,8 @@
 import Testing
 import Tuplé
 
-struct TypeMethodTests {
-  @Test func equatable() {
+enum TypeMethod_Tests {
+  @Test static func equatable() {
     let tuple8 = (true, 2, "3", false, 5, "6", 7, "8")
     #expect(tuple8 == tuple8)
 
@@ -17,7 +17,7 @@ struct TypeMethodTests {
     )
   }
 
-  @Test func test_chain() {
+  @Test static func _chain() {
     let tuple2 = ((00, 01), (10, 11))
     #expect(chain(tuple2.0, tuple2.1) == (00, 01, 10, 11))
     let tuple3 = appending(tuple2)((20, 21))
@@ -26,7 +26,7 @@ struct TypeMethodTests {
     #expect(chain(tuple4.0, tuple4.1, tuple4.2, tuple4.3) == (00, 01, 10, 11, 20, 21, 30, 31))
   }
 
-  @Test func comparable() {
+  @Test static func comparable() {
     let forward = (1, 2, 3, 4, 5, 6, 7, 8)
     #expect(!(forward < forward))
     #expect(forward <= forward)

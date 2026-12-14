@@ -34,9 +34,9 @@ You've got the source code, so aside from reading this documentation, see the **
 ## Topics
 
 - <doc:Type-Aliases>
-- <doc:Properties>
-- <doc:Instance-Methods>
+- <doc:Global-Functions>
 - <doc:Type>
+- <doc:Instance-Methods>
+- <doc:Properties>
 - <doc:Pack>
-- ``Swift/Sequence``
-- ``Swift/Strideable/stride(from:by:shape:)``
+- <doc:Extensions>

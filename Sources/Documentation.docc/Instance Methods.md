@@ -76,3 +76,4 @@ That's how the package authors think about the functions cataloged below.
 - ``map(_:)-9rz4b``
 - ``map(_:)-138ae``
 - ``map(_:)-3zcxi``
+- ``map(_:transforms:)``

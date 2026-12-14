@@ -37,8 +37,10 @@ It would be nice to nest operators within tuples. Fortunately, it looks exactly 
 - ``chain(_:_:_:_:)``
 
 ### "Equatable"
-- ``==(_:_:)``
-- ``!=(_:_:)``
+- ``==(_:_:)-42of1``
+- ``==(_:_:)-2zoh3``
+- ``!=(_:_:)-ggmk``
+- ``!=(_:_:)-62i0j``
 
 ### "Comparable"
 - ``<(_:_:)``

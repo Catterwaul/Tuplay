@@ -1,8 +1,8 @@
 import Testing
 import Tuplé
 
-struct InstanceMethodTests {
-  @Test func test_callAsFunction() throws {
+enum InstanceMethod_Tests {
+  @Test static func _callAsFunction() throws {
     struct 🇪🇨: Equatable {
       // MARK: Equatables
       let eq = "🎛"
@@ -32,7 +32,7 @@ struct InstanceMethodTests {
     _ = try callAsFunction(getThrowingProperties)(🇪🇨())
   }
 
-  @Test func test_forEach() throws {
+  @Test static func _forEach() throws {
     var value = 0
     func add(_ summand: Int) { value += summand }
     forEach((1, 2))((add, add))
@@ -42,11 +42,11 @@ struct InstanceMethodTests {
     #expect(value == 4)
   }
 
-  @Test func test_map_transforms() throws {
+  @Test static func _map_transforms() throws {
     #expect(map((1, "1"), transforms: { $0 + 1 }, { $0 + "2" }) == (2, "12"))
   }
 
-  @Test func test_map_vectuple() throws {
+  @Test static func _map_vectuple() throws {
     let tuple4 = (0, 1, 2, 3)
 
     #expect(
@@ -65,12 +65,12 @@ struct InstanceMethodTests {
     )
   }
 
-  @Test func test_prepending() throws {
+  @Test static func _prepending() throws {
     #expect(prepending(())("🐈‍⬛") == "🐈‍⬛")
     #expect(prepending((2, 3.0))("1️⃣") == ("1️⃣", 2, 3))
   }
 
-  @Test func test_repeat() throws {
+  @Test static func _repeat() throws {
     let value = "💰"
     #expect(isEmpty(`repeat`(())(value)))
     #expect(`repeat`((true, 2, "3️⃣"))(value) == (value, value, value))

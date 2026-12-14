@@ -2,14 +2,14 @@ import Foundation
 import Testing
 import Tuplé
 
-struct PackTests {
-  @Test func init_projectedValue() {
+enum Pack_Tests {
+  @Test static func init_projectedValue() {
     func ƒ<each Element>(@Pack _: (repeat each Element)) { }
     @Pack var void: Void = ()
     ƒ($_: $void)
   }
 
-  @Test func codable() throws {
+  @Test static func codable() throws {
     @Pack var container = (1, true, "three")
     @Pack(
       projectedValue: try JSONDecoder().decode(
@@ -20,7 +20,7 @@ struct PackTests {
     #expect(decoded == container)
   }
 
-  @Test func hashableAndEquatable() {
+  @Test static func hashableAndEquatable() {
     let keys = {
       let bell = "bell"
       @Pack var trueKey = (bell, true)

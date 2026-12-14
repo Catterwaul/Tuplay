@@ -1,8 +1,8 @@
 import Testing
 import Tuplé
 
-struct FunctionTests {
-  @Test func _mutateAndTransform() {
+enum Function_Tests {
+  @Test static func _mutateAndTransform() {
     func next<each Iterator: IteratorProtocol>(
       _ iterators: repeat each Iterator
     ) -> (repeat (mutatedCopy: each Iterator, transformed: (each Iterator).Element?)) {
@@ -17,7 +17,7 @@ struct FunctionTests {
     #expect(advanced.next() == 2)
   }
 
-  @Test func _zip() {
+  @Test static func _zip() {
     #expect(
       zip((true, 1, "2"), ("3", 4, false))
       ==

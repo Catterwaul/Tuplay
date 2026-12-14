@@ -58,7 +58,6 @@
 ///   - transform: One closure for each input element.
 /// - Bug: ["Instance method syntax" is not currently supported by the compiler.](https://github.com/swiftlang/swift/issues/75563)
 /// - Bug: [`transform` being a tuple is not currently supported by the compiler.](https://github.com/swiftlang/swift/issues/75558)
-@_documentation(visibility: private) // DocC can't cope with this signature.
 @inlinable public func map<each Input, each Output, Error>(
   _ input: (repeat each Input),
   transforms transform: repeat (each Input) throws(Error) -> each Output
