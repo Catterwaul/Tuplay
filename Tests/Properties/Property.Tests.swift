@@ -45,6 +45,10 @@ enum Property_Tests {
   
   @Test static func _first() {
     #expect(first(("one", 2)) == 2)
+    #expect(first((1, "two", 3)) == 1)
+    #expect(first(type: String.self, (1, "two", "three")) == "two")
+    #expect(first(type: Bool.self, ("one", 2)) == nil)
+    #expect(first(type: Int.self, ()) == nil)
   }
 
   @Test static func _prefix() {
