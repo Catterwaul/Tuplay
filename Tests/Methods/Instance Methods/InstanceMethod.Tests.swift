@@ -32,6 +32,36 @@ enum InstanceMethod_Tests {
     _ = try callAsFunction(getThrowingProperties)(🇪🇨())
   }
 
+  @Test static func _firstNonNil() {
+    #expect(firstNonNil((1, 2)) { $0 == 1 ? nil : "\($0)" } == "2")
+    #expect(firstNonNil((1, 2)) { "\($0)" } == "1")
+    #expect(firstNonNil((1, 2)) { _ in nil as String? } == nil)
+
+    #expect(firstNonNil((nil, 2)) == 2)
+    #expect(firstNonNil((1, 2)) == 1)
+    #expect(firstNonNil((nil, nil as Int?)) == nil)
+
+    func odd(_ number: Int) -> String? { number.isMultiple(of: 2) ? nil : "\(number)" }
+    #expect(firstNonNil((2, 4, 5), odd) == "5")
+    #expect(firstNonNil((1, 3, 5), odd) == "1")
+    #expect(firstNonNil((2, 4, 6), odd) == nil)
+    #expect(firstNonNil((2, 4, 6, 7), odd) == "7")
+    #expect(firstNonNil((2, 3, 6, 7), odd) == "3")
+    #expect(firstNonNil((2, 4, 6, 8), odd) == nil)
+
+    #expect(firstNonNil((nil, nil, 3)) == 3)
+    #expect(firstNonNil((nil, 2, 3)) == 2)
+    #expect(firstNonNil((nil, nil, nil as Int?)) == nil)
+    #expect(firstNonNil((nil, nil, nil, 4)) == 4)
+    #expect(firstNonNil((nil, 2, nil, 4)) == 2)
+    #expect(firstNonNil((nil, nil, nil, nil as Int?)) == nil)
+
+    struct 🙀: Error { }
+    #expect(throws: 🙀.self) {
+      try firstNonNil((1, 2, 3, 4)) { (_: Int) throws(🙀) -> Int? in throw 🙀() }
+    }
+  }
+
   @Test static func _forEach() throws {
     var value = 0
     func add(_ summand: Int) { value += summand }

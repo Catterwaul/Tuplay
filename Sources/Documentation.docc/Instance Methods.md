@@ -68,6 +68,14 @@ That's how the package authors think about the functions cataloged below.
 - ``callAsFunction(_:)``
 - ``repeat(_:)``
 
+### firstNonNil
+- ``firstNonNil(_:)-9o9ep``
+- ``firstNonNil(_:)-n2ha``
+- ``firstNonNil(_:)-567ws``
+- ``firstNonNil(_:_:)-5v5hj``
+- ``firstNonNil(_:_:)-2sl4v``
+- ``firstNonNil(_:_:)-2f5si``
+
 ### forEach
 - ``forEach(_:)``
 - ``forEach(_:_:)``
