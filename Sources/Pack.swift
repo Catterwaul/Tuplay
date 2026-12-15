@@ -2,26 +2,26 @@
 ///
 /// - Note: Only single values or unlabeled tuples are supported.
 @propertyWrapper public struct Pack<each Element> {
-  public init(wrappedValue: (repeat each Element)) {
+  @inlinable public init(wrappedValue: (repeat each Element)) {
     self.wrappedValue = wrappedValue
   }
   
-  public init(projectedValue: Self) { self = projectedValue }
+  @inlinable public init(projectedValue: Self) { self = projectedValue }
 
   public var wrappedValue: (repeat each Element)
-  public var projectedValue: Self { self }
+  @inlinable public var projectedValue: Self { self }
 }
 
 // MARK: - Codable
 extension Pack: Encodable where repeat each Element: Encodable {
-  public func encode(to encoder: any Encoder) throws {
+  @inlinable public func encode(to encoder: any Encoder) throws {
     var container = encoder.unkeyedContainer()
     repeat try container.encode(each wrappedValue)
   }
 }
 
 extension Pack: Decodable where repeat each Element: Decodable {
-  public init(from decoder: any Decoder) throws {
+  @inlinable public init(from decoder: any Decoder) throws {
     var container = try decoder.unkeyedContainer()
     wrappedValue = (repeat try container.decode((each Element).self))
   }
@@ -29,7 +29,7 @@ extension Pack: Decodable where repeat each Element: Decodable {
 
 // MARK: - Equatable
 extension Pack: Equatable where repeat each Element: Equatable {
-  public static func == (pack0: Self, pack1: Self) -> Bool {
+  @inlinable public static func == (pack0: Self, pack1: Self) -> Bool {
     for elements in repeat (each pack0.wrappedValue, each pack1.wrappedValue) {
       guard elements.0 == elements.1 else { return false }
     }
@@ -39,7 +39,7 @@ extension Pack: Equatable where repeat each Element: Equatable {
 
 // MARK: - Hashable
 extension Pack: Hashable where repeat each Element: Hashable {
-  public func hash(into hasher: inout Hasher) {
+  @inlinable public func hash(into hasher: inout Hasher) {
     repeat hasher.combine(each wrappedValue)
   }
 }

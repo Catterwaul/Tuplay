@@ -6,7 +6,7 @@ public extension Strideable {
   ///   - stride: The amount to step by with each iteration. A positive `stride`
   ///     iterates upward; a negative `stride` iterates downward.
   ///   - shape: The shape of the tuple. There is unfortunately not yet a way to use this function without this parameter.
-  static func stride<each Element>(
+  @inlinable static func stride<each Element>(
     from start: Self = 0,
     by stride: Stride = 1,
     shape: (repeat each Element).Type

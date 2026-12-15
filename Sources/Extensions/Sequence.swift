@@ -7,27 +7,27 @@ public extension Sequence {
   typealias Tuple2 = Vectuple2<Element>
   
   /// A tuple containing the initial 2 elements of the sequence.
-  func tuplePrefix() throws(MissingElementsError) -> Tuple2 { try _tuplePrefix() }
+  @inlinable func tuplePrefix() throws(MissingElementsError) -> Tuple2 { try _tuplePrefix() }
 
 // MARK: - 3-tuple
   /// A homogeneous 3-tuple of this `Sequence`'s `Element`.
   typealias Tuple3 = Vectuple3<Element>
 
   /// A tuple containing the initial 3 elements of the sequence.
-  func tuplePrefix() throws(MissingElementsError) -> Tuple3 { try _tuplePrefix() }
+  @inlinable func tuplePrefix() throws(MissingElementsError) -> Tuple3 { try _tuplePrefix() }
 
 // MARK: - 4-tuple
   /// A homogeneous 4-tuple of this `Sequence`'s `Element`.
   typealias Tuple4 = Vectuple4<Element>
 
   /// A tuple containing the initial 4 elements of the sequence.
-  func tuplePrefix() throws(MissingElementsError) -> Tuple4 { try _tuplePrefix() }
+  @inlinable func tuplePrefix() throws(MissingElementsError) -> Tuple4 { try _tuplePrefix() }
 }
 
-// MARK: - private
-private extension Sequence {
+// MARK: - internal
+extension Sequence {
   /// - Note: This will be necessary until parameter packs support homogeneity.
-  func _tuplePrefix<each Element>() throws(MissingElementsError) -> (repeat each Element) {
+  @usableFromInline func _tuplePrefix<each Element>() throws(MissingElementsError) -> (repeat each Element) {
     var iterator = makeIterator()
     var actualCount = 0
 
@@ -48,10 +48,10 @@ private extension Sequence {
 /// A representation of there not being enough elements to populate a tuple.
 public struct MissingElementsError: Error & Equatable {
   /// - Parameter actualCount: How many elements are actually present.
-  public init(actualCount: Int) {
+  @inlinable public init(actualCount: Int) {
     self.actualCount = actualCount
   }
 
   /// How many elements are actually present.
-  let actualCount: Int
+  @usableFromInline let actualCount: Int
 }
