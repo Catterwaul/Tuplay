@@ -11,10 +11,9 @@ public extension Strideable {
     by stride: Stride = 1,
     shape: (repeat each Element).Type
   ) -> (repeat Each<Self, each Element>) {
-    var value = start
-    return (repeat { _ in
-      defer { value = value.advanced(by: stride)}
+    `repeat`(shape, state: start) { value in
+      defer { value = value.advanced(by: stride) }
       return value
-    } ((each Element).self))
+    }
   }
 }

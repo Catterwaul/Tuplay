@@ -17,6 +17,38 @@ enum TypeMethod_Tests {
     )
   }
 
+  @Test static func _repeat() throws {
+    var counter = 0
+    #expect(`repeat`(Vectuple3<()>.self) { defer { counter += 1 }; return counter } == (0, 1, 2))
+    #expect(counter == 3)
+    #expect(isEmpty(`repeat`(Void.self) { 0 }))
+
+    struct 🙀: Error { }
+    var calls = 0
+    #expect(throws: 🙀.self) {
+      try `repeat`(Vectuple4<Int>.self) { () throws(🙀) in
+        calls += 1
+        if calls == 3 { throw 🙀() }
+        return calls
+      }
+    }
+    #expect(calls == 3)
+
+    #expect(`repeat`(Vectuple3<()>.self, state: 10) { value in defer { value += 5 }; return value } == (10, 15, 20))
+    #expect(`repeat`(Vectuple3<()>.self, state: "a") { state in state += "b"; return state.count } == (2, 3, 4))
+
+    #expect(throws: 🙀.self) {
+      try `repeat`(Vectuple3<()>.self, state: 0) { (count: inout Int) throws(🙀) in
+        count += 1
+        if count == 2 { throw 🙀() }
+        return count
+      }
+    }
+
+    #expect(`repeat`(Vectuple3<()>.self) { "💕" } == ("💕", "💕", "💕"))
+    #expect(`repeat`((Int, Bool, Void).self) { "💕" } == ("💕", "💕", "💕"))
+  }
+
   @Test static func _chain() {
     let tuple2 = ((00, 01), (10, 11))
     #expect(chain(tuple2.0, tuple2.1) == (00, 01, 10, 11))

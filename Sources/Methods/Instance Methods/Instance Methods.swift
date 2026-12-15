@@ -71,5 +71,5 @@
 @inlinable public func `repeat`<each Element, Value>(
   _ tuple: (repeat each Element)
 ) -> (Value) -> (repeat Each<Value, each Element>) {
-  { `repeat`($0, (repeat each Element).self) }
+  { value in `repeat`((repeat each Element).self) { value } }
 }

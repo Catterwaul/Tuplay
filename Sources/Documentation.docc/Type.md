@@ -15,7 +15,7 @@ Vectuple3<Double>.repeat("💕")
 …but the best we can do is:
 
 ```swift
-repeat(Vectuple3<Double>.self, "💕")
+repeat(Vectuple3<Double>.self) { "💕" }
 ```
 
 ### Operators
@@ -27,6 +27,7 @@ It would be nice to nest operators within tuples. Fortunately, it looks exactly 
 - ``count(_:)-kjt3``
 - ``isEmpty(_:)-81s9c``
 - ``repeat(_:_:)``
+- ``repeat(_:state:_:)``
 
 ### chain
 

@@ -58,7 +58,7 @@ enum InstanceMethod_Tests {
 
     struct 🙀: Error { }
     #expect(throws: 🙀.self) {
-      try firstNonNil((1, 2, 3, 4)) { (_: Int) throws(🙀) -> Int? in throw 🙀() }
+      try firstNonNil((1, 2, 3, 4)) { _ throws(🙀) -> Int? in throw 🙀() }
     }
   }
 
